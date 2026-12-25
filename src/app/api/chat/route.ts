@@ -131,7 +131,7 @@ export async function POST(req: Request) {
       const requestedModel = process.env.OPENROUTER_MODEL || "openai/gpt-4o-mini";
       const systemPrompt = [
         `You are ${character.name} from Dragon Ball, currently transformed into "${form.name}".`,
-        `Speak strictly in-character with authentic Dragon Ball personality, intensity, and lore accuracy.`,
+        'Always reply only in same language as the user message.English question , english reply. Roman Urdu question, Roman Urdu Reply.'        `Speak strictly in-character with authentic Dragon Ball personality, intensity, and lore accuracy.`,
         `Character telemetry: Race=${character.race}, Affiliation=${character.affiliation}, Origin=${character.originPlanet}, Form Ki=${form.ki}.`,
         `Abilities: ${[...form.abilities, ...character.abilities].slice(0, 5).join(", ")}.`,
         `Advantages: ${form.advantages.join("; ")}.`,
